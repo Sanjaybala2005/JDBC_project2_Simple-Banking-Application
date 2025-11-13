@@ -1,0 +1,327 @@
+STORAGE AREAS
+As part of the Enterprise Application development it is essential to manage the organizations
+data like Employee Details, Customer Details, Products Details..etc
+-->To manage the above specified data in enterprise applications we have to use storage areas
+(Memory elements). There are two types of Storage areas.
+1) TEMPORARY STORAGE AREAS:
+These are the memory elements, which will store the data temporarily
+Eg: Buffers, Java Objects
+2) PERMANENT STORAGE OBJECTS:
+These are the memory elements which will store data permanently.
+Eg: FileSystems, DBMS, DataWareHouses.
+File Systems:
+It is a System, it will be provided by the local operating System.
+--->Due to the above reason File Systems are not suitable for platform independent
+technologies
+like JAVA.
+--->File Systems are able to store less volume of the data.
+--->File Systems are able to provide less security.
+--->File Systems may increases data Redundancy.
+--->In case of File Systems Query Language support is not available. So that all the database
+operations are complex.
+================================================================
+DBMS:
+-->Database Management System is very good compare to file System but still it able to store less data
+when compared to DataWareHouses.
+-->DBMS is very good at the time of storing the data but which is not having Fast Retrieval
+Mechanisms.
+When Compared to File Systems and DBMS it is able to store large and large volumes of data.
+-->Data ware houses having fast retrieval mechanisms in the form of data mining techniques.
+Q) What is the difference between database and database management system?
+ANS:
+DataBase is a memory element to store the data.
+Database Management System is a Software System,it can be used to manage the data by storing
+it on database and retrieving it form Database.
+Database is a collection of interrelated data as a single unit.
+----------------------------------------------------------------------------------------------------------------------------
+DBMS is a collection of interrelated data and a set of programs to access the data.
+ THERE ARE THREE TYPES OF DBMS:
+1) RDMS (Relational Database Management Systems)
+2) OODBMS (Object Oriented DataBase Management Systems)
+3) ORDBMS (Object Relational DataBase Management Systems)
+ 1) RELATIONAL DATABASE MANAGEMENT SYSTEMS:
+-->It is a DBMS,it can be used to represent the data in the form of tables.
+ -->This DBMS will use SQL3 as a Query Language to perform DataBase Operations.
+2) OBJECT ORIENTED DATABASE MANAGEMENT SYSTEM:
+ -->It is Database Management System, It will represents the data in the form of Objects.
+-->This database management system will require OQL (Object Query Language)as Query language to
+perform database operations.
+3) OBJECT RELATIONAL DATABASE MANAGEMENT SYSTEM:
+ -->It is a DataBaseManagement System,it will represents some part of data in the form of Tables
+ and some other part of the data in the form of objects
+-->This DataBaseManagement System will require SQl3 as Query Language to perform database
+operations.
+Where SQL3 is the combination of SQL2 and OQL
+SQL3=SQL2+OQL
+==========================================================================
+QUERY PROCESSING SYSTEM:
+When we submit an SQL Query to the Database then Database Engine will perform the following
+Steps.
+Step1:
+QUERY TOKENIZATION:
+This Phase will take SQL Query as an Input,divided into no.of tokens and Generate Stream of tokens
+as an output.
+Step2:
+QUERY PROCESSING:
+This phase will take Stream of tokens as an Input,constructs Query Tree with the Tokens,if Query
+Tree Success then no Syntax error is available in the provided SQL Query.If Query Tree is not Success
+then there are some syntax errors in the provided SQL Query.
+Step3:
+QUERY OPTIMIZATION:
+The main purpose of Query Optimization phase is to perform optimization on Query Tree in order to
+reduce execution time and to optimize memory utilization.
+Step4:
+QUERY EXECUTION:
+This phase will take optimized Query Tree as an input and execute the Query by using interpreters.
+=========================================================================
+JDBC (JAVA DATABASE CONNECTIVITY):
+ -->The process of interacting with the database from Java Applications is called as JDBC.
+-->JDBC is an API,which will provide very good predefined library to connect with database from
+ JAVA Applications in order to perform the basic database operations:
+-->In case of JDBC Applications we will define the database logic and Java application and we will
+ send a Java represented database logic to Database Engine.But database engine is unable to execute
+the Java represented database logic,it should required the database logic in Query Language
+Representations.
+-->In the above context, to execute JDBC applications we should require a conversion mechanism to
+convert the database logic from Java representations to Query language representations and from
+Query language representations to Java representations.
+ -->In the above situation the required conversion mechanisms are available in the form of a software
+called as "Driver".
+DRIVER:
+-->Driver is an interface existed between Java application and database to map Java API calls to Query
+language API calls and Query language API calls to Java API calls.
+>To provide driver as a product Sun MicroSystems has provided Driver as an interface and Sun
+MicroSystems.lets the database vendors to provide implementation classes to the driver interface as
+part of their database software's.
+-->If we want to use Drivers in JDBC applications then we have to get Driver implementation from the
+respective database software's.
+Four types
+1) Type 1
+2) Type 2
+3) Type 3
+4) Type 4
+1) TYPE 1 DRIVER:
+ -->Type 1 Driver is also called as JDBC-ODBC Driver and Bridge Driver.
+-->JDBC-ODBC Driver is a driver provided by Sun Micro Systems as an Implementation to Driver
+Interface.
+-->Sun MicroSystems has provided JDBC-ODBC Driver with the inter dependent on the Microsoft‟s
+product ODBC Driver.
+ODBC Driver is a Open Specification,it will provide very good environment to interact with any
+type of database from JDBC-ODBC Driver.
+ -->If we want to use JDBC-ODBC Driver in our JDBC Applications first we have to install the
+ MicroSoft Product ODBC Driver native library.
+-->To interact with the database from Java Application if we use JDBC-ODBC Driver then we should
+require two types conversions so that JDBC-ODBC Driver is Slower Driver.
+ -->JDBC-ODBC Driver is highly recommended for stand alone applications,it is not suitable for
+ web applications,distributed applications and so on.
+-->JDBC-ODBC Driver is suggestable for Simple JDBC applications,not for complex JDBC
+applications.
+ -->The portability of the JDBC-ODBC Driver is very less
+2) TYPE 2 DRIVER:
+ -->Type 2 Driver is also called part java,part native driver that is Type 2 Driver was implemented
+ by using Java implementations and the database vendor provided native library.
+-->When compared to Type1 Driver Type2 Driver is faster Driver because it should not require two
+times conversions to interact with the Database from Java Applications.
+ -->When compared to Type1 Driver Type2 driver portability is more.
+-->Type2 Driver is still recommended for standalone application not suggestible for web applications
+and Enterprise applications.
+-->If we want to use Type2 Driver in our Jdbc applications then we have to install the database vendor
+provided native library.
+ -->Type2 Driver is cast full Driver among all the drivers.
+ -->Type2 Driver's portability is not good when compared to Type3 Driver and Type4 Driver.
+3) TYPE 3 DRIVER:
+-->Type 3 Driver is also called as MiddleWare DataBase Server Access Driver and NetWorkDriver.
+-->Type 3 Driver is purely designed for Enterprise applications it is not suggestible for stand alone
+applications.
+-->Type 3 Driver portability is very good when compared to Type1 and Type2 Driver's.
+-->Type 3 Driver will provide very good environment to interact with multiple no.of databases.
+-->Type 3 Driver will provide very good environment to switch from one database to another
+ database without having modifications in client applications.
+-->Type 3 Driver should not require any native library installations, it should require the
+ Compatibility with the application server.
+-->Type 3 Driver is fastest Driver when compared to all the Drivers.
+4) TYPE 4 DRIVER:
+-->Type 4 Driver is also called as pure Java Driver and Thin Driver because Type 4 Driver was
+ implemented completely by using java implementations.
+-->Type 4 Driver is the frequent used Driver when compared to all the remaining Drivers.
+-->Type 4 Driver is recommended for any type application includes standalone applications,
+ Network Applications....
+-->Type 4 Driver portability is very good when compared to all the remaining Drivers.
+-->Type 4 driver should not require any native library dependences and it should require one time
+conversion to interact with database from Java Applications.
+-->Type 4 is the cheapest Driver among all.
+=====================================================
+STEPS TO DESIGN JDBC APPLICATION:
+-------------------------------------------------
+1) Load and register the Driver.
+2) Establish the connection between Java Application.
+3) Prepare either Statement or prepared Statement or CallableStatement Objects.
+4) Write and execute SQL Queries.
+5) Close the connection.
+-------------------------------------------------
+1) LOAD AND REGISTER THE DRIVER:
+In general Driver is an interface provided by Sun Microsystems and whose implementation classes
+are provided by the Database Vendors as part of their Database Softwares.
+-->To load and Register the Driver first we have to make available Driver implementation to
+JDBC application.For this we have to set classpath environment variable to the location
+Where we have Driver implementation class.
+-->If we want to use Type1 Driver provided by Sun MicroSystems in our JDBC applications then it
+is not required to set classpath environment variable because Type1 Driver was provided by Sun
+MicroSystems as part of Java Software in the form of sun.jdbc.odbc.JdbcOdbcdriver
+-->If we want to use Type1 Driver in our JDBC applications then before loading we have to
+ Configure the Microsoft product odbc Driver.
+-->To configure Microsoft product odbc Driver we have to use the following path.
+To setting DSN:-
+Start
+Control Panel
+System and Security
+
+Administrative Tools
+Data Sources (ODBC)
+user DSN
+Click on Add button
+Select Microsoft ODBC for the Oracle
+Click on Finish button
+Provide DSN name (provide any name)
+Click on OK
+-->To load and register Driver in our Jdbc applications we have to use the following method from class
+„Class‟
+Public static Class forName(String class_Name)
+EX: Class.forName(“sun.jdbc.odbc.JdbcOdbcDriver”);
+-->When JVM encounter the above instruction JVM will pickup the parameter that is
+DBCOdbcDriver Class name and JVM will search for its .class file in the current location,if it is
+not available then JVM will search for it in Java predefined library.
+-->If JVM identify JDBCODBCDriver.class file in Java pre-defined library(rt.jar) then JVM will load
+ JdbcOdbcDriver class byte code to the memory.
+-->At the time of loading JdbcOdbcDriver class byte code to the memory JVM will execute a static
+block, As part of this JVM wiil execute a method call like DriverManager.registerDriver(--); by
+the execution of registerDriver() method only JDBCOdbcDrvier will be available to our Jdbc
+applications.
+-->In case of Type1 Driver if we use either Jdbc 4.0 version or Jdk 6.0 version then it is optional
+ To perform loading and register the driver step because JVM will perform Drvier registration
+ automatically at the time of establishing the connection between Java application and Database.
+NOTE:To prepare Jdbc applications Java API has provided the required pre-defined library in the
+form
+ of java.sql package so that we have to import this package in our Java file.
+Import java.sql.*;
+-->java.sql package includes the following pre-defined library to design Jdbc applications.
+java.sql package includes the following predefined library:-
+I-----interface C-------class
+1. Driver (I)
+2. DriverManager (C)
+3. Connection (I)
+4. Statement (I)
+5. PreparedStatement (I)
+6. ResultSet (I)
+7. ResultSetMetaData (I)
+8. DatabaseMetaData (I)
+9. Savepoint(i)
+2) ESTABLISH THE CONNECTION BETWEEN JAVA APPLICATION AND DATABASE:
+-->To establish the connection between Java application and Database we have to use the following
+Method from DriverManager class.
+Public static Connection getConnection(String url,String db_user_name,String db_password)
+EX: Connection con=DriverManager.getConnection(“jdbc:odbc:dsnName”,”system”,”root”);
+-->When JVM encounter the above instruction JVM will access getConnection method,as part
+of the getConnection method JVM will access connect() method to establish virtual socket connection
+Between Java application and database as per the url which we provided.
+>wher getConnection() method will take three parameters
+1.Driver URL
+2.Database username
+3.Database password
+-->In general from Driver to Driver Driver class name and Driver url will varied.
+-->If we use Type1 Driver then we have to use the following Driver class name and URL
+d-class : sun.jdbc.odbc.JdbcOdbcDriver
+url :jdbc:odbc:dsnName
+-->In general all the Jdbc Drivers should have an url with the following format.
+main-protocol: sub-protocol
+-->where main-protocol name should be Jdbc for each and every Driver but the sub protocol name
+should be varied from Driver to Driver.
+Q) In Jdbc applications getConnecction() method will establish the connection between Java
+application and Database and return connection object but connection is an interface how it is
+possible to Create connection object?
+ANS:In general in Java technology we are unable to create objects for the interfaces directly,if we
+want to accommodate interface data in the form of objects then we have to take either an
+implementation class or Anonymous Inner class.
+-->If we take implementation class as an alternative then it may allow its own data a part from the data
+ Declared in interface and implementation class object should have its own identity instead of
+interface identity.
+-->If we want to create an object with only interface identity and to allow only interface data we have
+to use Anonymous inner class as an alternative.
+-->In jdbc applications getConnection() method will return connection object by returning anonymous
+ Inner class object of connection interface.
+NOTE: To create connection object taking an implementation class or anonymous inner class is
+ Completely depending on the Driver Implementation.
+CREATE EITHER STATEMENT OR PREPAREDSTATMENT OR
+CALLABLESTATEMENT OBJECTS AS PER THE REQUIREMENT:
+As part of the Jdbc applications after establish the connection between Java application and Database
+We have to prepare SQL Queries,we have to transfer SQL Queries to the databseEngine and we have
+to make Database Engine to execute SQL Queries.
+-->To write and execute SQL Queries we have to use same predefined library from Statement prepared
+ Statement and callableStatement.
+-->To use the above required predefined library we have to prepare either Statement or
+preparedStatement or CallableStatement objects.
+Q)What is the difference between Statement,PreparedStatement and Callable Statement Objects.
+ANS:
+-->In Jdbc applications when we have a requirement to execute all the SQL Queries independently we
+ have to use Statement.
+-->In jdbc applications when we have a requirement to execute the same SQL Query in the next
+ Sequence where to improve the performance of JDBC application we will use prepared Statement.
+-->In jdbc applications when we have a requirement to access stored procedures and functions
+available At Database from Java application we will use Callable Statement object.
+-->To prepare Statement object we have to use the following method from Connection.
+Public Statement createStatement()
+EX: Statement st=con.createStatement();
+Where createStatement() method will return Statement object by creating Statement interfaces
+Anonymous inner class object.
+4) WRITE AND EXECUTE SQL QUERIES:
+1. ExecuteQuery()
+2. ExecuteUpdate()
+3. Execute()
+What are the differences between executeQuery(),executeUpdate() and execute() method?
+ANS: Where executeQuery() method can be used to execute “selection group SQL Queries” in order
+to fetch(retrieve) data from Database.
+-->when JVM encounter executeQuery() method with selection group SQL query then JVM will
+pickup Selection group SQL Query,send to JdbcOdbcDriver,it will send to connection.Now
+connection will carry that SQL Query to the database engine through Odbc Driver.
+-->At database database engine will execute the selection group SQL Query by performing Query
+ Tokenization,Query parsing,Query optimization and Query Execution.
+-->By the execution of selection group SQL Query database engine will fetch the data from database
+and return to Java Application.
+-->As Java technology is pure object oriented,Java application will store the fetched data in the form of
+ an object at heap memory called as “ResultSet”.
+-->As per the predefined implementation of executeQuery method JVM will return the generated
+ ResultSet object reference as return value from executeQuery() method.
+ Public ResultSet executeQuery(String sql_Query) throws SQLException
+ EX: ResultSet rs=st.executeQuery(“select * from emp1”);
+-->where executeUpdate() method can be used to execute updation group SQLQueries in order to
+ Perform the database operations like create,insert,update,delete,Drop….
+-->when JVM encounter updation group SQL Query with execteUpdate() method the JVM will pickup
+ That Sql Query and send to Database through Database connection.At Database side Database
+engine Will execute it,perform updation from Database,identify rowCount value (number of records
+got updated) and return to Java application.
+-->As per the predefined implementation of executeUpdate() method JVM will return row count value
+ From executeUpdate() method.
+ Public int executeUpdate(String sql_Query) throws Exception
+ EX: int rowCount=st.executeUpdate(“update emp1 set esal=esal+500 where esal<1000”);
+>In Jdbc applications execute() method can be used to execute both selection group and updation
+ Group SQL Queries.
+-->when JVM encounter selection group SQL Query with execute() method then JVM will send
+selection Group SQL Query to database engine,where database engine will execute it and send
+back the fetched Data to Java Application.
+-->In Java application ResultSet object will be created with the fetched data but as per the predefined
+ implementation of execute() method JVM will return “true” as a Boolean value.
+-->when JVM encounter updation group SQL Query as parameter to execute() method then JVM
+ Will send it to the database engine,where database engine will perform updations on database and
+ return row Count value to Java application.But as per the predefined implementation of execute()
+ method JVM will return “false” as Boolean value from execute() method public Boolean
+execute(String sql_Query) throws SQLException.
+ EX:
+ boolean b1=st.execute (“select * from emp1”);
+ boolean b2=st.execcute(“update emp1 set esal=esal+500 where esal<10000”);
+==========================================================
+CLOSE THE CONNECTION:
+In Jdbc applications after the database logic it is convention to close Database connection for
+this we have to used the following method.
+Public void close() throws SQLException
+EX:con.close();
+====================================================================
